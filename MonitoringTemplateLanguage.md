@@ -3,13 +3,13 @@
 ```
 WARNING:
 This is specification is a DRAFT: a work in progress that is intended to be
-published, which may or may not be ready for adoption. It should not necessarily
-be considered factual or authoritative.
+published, which may or may not be ready for adoption. It should not
+necessarily be considered factual or authoritative.
 ```
 
-This page propose a new language called *Roboconf Monitoring Template Language*
+This page proposes a new language called *Roboconf Monitoring Template Language*
 (RMTL). This language is needed to provide the Roboconf monitoring support
-feature (issue roboconf/roboconf-platform#155).
+feature ([issue 155][issue 155]).
 
 
 ## Context
@@ -17,16 +17,16 @@ feature (issue roboconf/roboconf-platform#155).
 While Roboconf can manage the deployment of applications on various cloud
 infrastructures, the physical and virtual machines that are part of the
 application still need to be monitored. This monitoring task is very specific
-to the actual infrastructure, and operators need to collect numerous date
+to the actual infrastructure, and operators need to collect numerous data
 from the physical and virtual machines, components, instances and services
 deployed by Roboconf.
 
 However operative maintenance is very touchy: operators use dedicated
 monitoring tools (e.g. Nagios, Shinken, Cacti …). They do not want to be
 distracted by (yet) another tool that messes up their carefully written
-configuration files with generated & unpredictable content. Instead of intruding
-the operator's universe, Roboconf must provide a simple and universal way to
-present relevant data to the monitoring tools. Operators are then free to
+configuration files with generated and unpredictable content. Instead of
+intruding the operator's universe, Roboconf must provide a simple and universal
+way to present relevant data to the monitoring tools. Operators are then free to
 extract the data they want, whenever they want.
 
 The proposed *Roboconf Monitoring Template Language* must allow the extraction
@@ -48,8 +48,9 @@ using their native input format, and to act accordingly.
 ## Application monitoring
 
 The monitoring of Roboconf applications can be configured in two ways:
+
   - The application package can embed one or several monitoring templates,
-located in the `/monitoring` archive directory.
+located in the `/monitoring-template` archive directory.
   - The application can be, at runtime, extended with new monitoring templates.
 In this case, the Deployment Manager add those templates in the application
 configuration directory (where application resources are extracted and stored).
@@ -62,6 +63,33 @@ configuration directory (where application resources are extracted and stored).
 Those two ways to monitor an application are not mutually exclusive, and it is
 possible to extend an existing monitoring configuration at runtime with
 additional/updated templates.
+
+
+### Generated files
+
+When an application is configured to produce monitoring files, either statically
+or dynamically, the DM generates and updates files in the application
+configuration directory. For instance an application named `MyApp` will have its
+generated monitoring files located in the `MyApp/monitoring-generated/`
+directory. If the application configuration directory is `/tmp`, then the
+generated monitoring files of this same application will be located in
+`/tmp/MyApp/monitoring-generated/`.
+
+Each template file generates one output monitoring file. The exact name of the
+output file depends upon the name of the template file, which **must** end with
+a `.tpl` extension. For instance, a template file named `nagios.conf.tpl` will
+generate a file named `nagios.conf`:
+
+```
+monitoring-template/
+   |- nagios.conf.tpl
+   |- config.json.tpl
+   |- config.properties.tpl
+monitoring-generated/
+   |- nagios.conf
+   |- config.json
+   |- config.properties
+```
 
 
 ## Template language overview
@@ -78,12 +106,13 @@ instructions will be substituted by some Roboconf application monitoring data
 (e.g. IP address, hostname …).
 
 ### Instructions
-All the template instructions starts with a dollar sign `$`, immediately
+
+All the template instructions start with a dollar sign `$`, immediately
 followed by an opening curly brace `{`. Then the content of the instruction
 follows, terminated by a closing curly brace `}`. This syntax is directly
 inspired from the *Apache Ant* variable substitution syntax.
 
-For instance, the following template contains multiple instructions.
+For instance, the following template contains three distinct instructions:
 
 ```
 {
@@ -93,34 +122,82 @@ For instance, the following template contains multiple instructions.
 }
 ```
 
-Once processed by the template engine, the result could looks like this:
+Once processed by the template engine, the result could look like this:
+
 ```json
 {
   "host_name":   "Apache",
   "address":     "192.168.0.10",
-  "uptime":      "08:16:32 up  6:38,  3 users,  load average: 0,34, 0,43, 0,49"
+  "uptime":      "up  6:38"
 }
 ```
 
+An instruction is thus structured as shown below:
+
+```
+  ${instruction}
+```
+
+It is composed of:
+
+  - an **instruction start**: `${`, a dollar sign `$`, immediately
+followed by an opening curly brace `{`.
+  - an **instruction content**: an arbitrary string contained between the
+previous element and the next one (in the above example: `instruction` is the
+content)
+  - an **instruction stop**: `}`, the closing curly brace character.
+
+Everything that is *outside* of an instruction will be kept untouched, and
+written as is to the output file. On the contrary, the content of an instruction
+will be interpreted by the Roboconf template engine. The result is then
+substituted to the entire instruction, as shown in the above example.
+
+
 ### Escaping
 
-…
+The instruction syntax defined in the previous section may interfere in the
+target configuration syntax, which may also use dollar signs and curly braces.
+It is thus possible to escape certain sequences, using the **escape character**
+`\` (anti-slash), so they are not interpreted as instructions:
 
-Of course the target configuration syntax may use dollar signs and curly braces.
-This is why it is possible to escape those characters, so they are not
-interpreted as instructions by the template engine. The escape character is the
-anti-slash `\`.
+  - an instruction start `${` can be escaped if it must not be interpreted. For
+instance, if you want `${[(_~ ASCII ART ~_)]}$`, you must write
+`\${[(_~ ASCII ART ~_)]}$`.
+Isolated `$` and `{` characters do not need to be escaped, as long as they are
+not nearby, in this particular order. For instance `$ 23.99` and `;-{` do *not*
+need to be escaped.
+  - The `\` escape character itself only needs to be escaped if it appears just
+before an instruction start `${` that must not be escaped. For instance:
+`C:\Document and Settings\${user}` becomes `C:\Document and Settings\\${user}`.
+  - Other situations are non-ambiguous, and thus do not need special treatment.
+For instance the following lines does *not* escape anything; they are not
+considered as plain text without instructions.
 
-Knowing when to escape a character is quite simple, and determined by the
-following rules, sorted by descending priority:
-  - Any anti-slash character `\` that is not part of an escape sequence must
-be escaped: `\\`. For instance `C:\Windows\System32` becomes
-`C:\\Windows\\System32`
-  - …
+```
+int main() { }
+C:\Currency\$\US\
+logger.info("Hello {}!\nYou have {} new mails", $name, $mail.length);
+```
 
-## Template language reference
+Note that those escape rules only apply *outside* instructions. Indeed, the
+syntax of instructions may require escaping too. The instruction reference
+details, for each instruction, on which case they need to be escaped, and how
+(**TODO!**).
 
-…
 
+## Template language instruction reference
+
+This section details the different instructions that can be used inside a
+template file.
+
+General syntax | Description | Examples
+---------------|-------------|---------
+`${/instance/path}` | **Instance reference**: Selects a particular instance of the application. The path *must* be absolute (.i.e. starts with a leading slash `/` character). By default this instruction outputs the path of the selected instance, or the empty string if no instance with the specified path exists. However this instruction is rarely used alone, but rather composed with other instructions (see below). | `${/Apache VM/Apache}` `${/Tomcat VM/Tomcat/myapp.war}`
+`${/instance/path#var}` | **Exported variable reference**: Selects the value of the variable exported by a particular instance of the application.<br/>If no variable with the specified name is exported by the instance, this instruction produces an empty string. | `${/Apache VM/Apache#port}`<br/>`${/Apache VM#ip}`
+`${$ENV_VAR}` | **Environment variable reference**: Outputs the content of a DM environment variable. If no variable with such a name is defined, this instruction produces an empty string. Note that whatever the underlying OS is, the syntax remains the same (no Windows-style `%VAR%`) | `${$HOME}`<br/>`${$JAVA_HOME}`
+More instructions coming very soon… (**TODO!**)
+
+
+[issue 155]: https://github.com/roboconf/roboconf-platform/issues/155 "Add Monitoring Support"
 [overview]: figures/MonitoringOverview.jpg?raw=true "Roboconf monitoring overview"
 [appMonitoring]: figures/ApplicationMonitoring.jpg?raw=true "Embedded vs. Runtime application monitoring"
