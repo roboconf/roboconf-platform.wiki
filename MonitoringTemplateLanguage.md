@@ -70,10 +70,10 @@ additional/updated templates.
 When an application is configured to produce monitoring files, either statically
 or dynamically, the DM generates and updates files in the application
 configuration directory. For instance an application named `MyApp` will have its
-generated monitoring files located in the `MyApp/monitoring-generated/`
+generated monitoring files located in the `monitoring-generated/MyApp/`
 directory. If the application configuration directory is `/tmp`, then the
 generated monitoring files of this same application will be located in
-`/tmp/MyApp/monitoring-generated/`.
+`/tmp/monitoring-generated/MyApp/`.
 
 Each template file generates one output monitoring file. The exact name of the
 output file depends upon the name of the template file, which **must** end with
@@ -82,13 +82,15 @@ generate a file named `nagios.conf`:
 
 ```
 monitoring-template/
-   |- nagios.conf.tpl
-   |- config.json.tpl
-   |- config.properties.tpl
+   |- MyApp/
+     |- nagios.conf.tpl
+     |- config.json.tpl
+     |- config.properties.tpl
 monitoring-generated/
-   |- nagios.conf
-   |- config.json
-   |- config.properties
+   |- MyApp/
+     |- nagios.conf
+     |- config.json
+     |- config.properties
 ```
 
 
