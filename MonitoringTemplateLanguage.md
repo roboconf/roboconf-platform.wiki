@@ -6,7 +6,7 @@
 
 **Editors**:
   - [Pierre Bourret][bourretp], Université Joseph Fourier
-  - [Vincent Zurczak][vincent-zurczak] , Linagora
+  - [Vincent Zurczak][vincent-zurczak], Linagora
 
 [**Revisions**][history]
 
