@@ -183,8 +183,7 @@ logger.info("Hello {}!\nYou have {} new mails", $name, $mail.length);
 
 Note that those escape rules only apply *outside* instructions. Indeed, the
 syntax of instructions may require escaping too. The instruction reference
-details, for each instruction, on which case they need to be escaped, and how
-(**TODO!**).
+details, for each instruction, on which case they need to be escaped, and how.
 
 
 ## Template language instruction reference
@@ -192,12 +191,11 @@ details, for each instruction, on which case they need to be escaped, and how
 This section details the different instructions that can be used inside a
 template file.
 
-General syntax | Description | Examples
----------------|-------------|---------
-`${/instance/path}` | **Instance reference**: Selects a particular instance of the application. The path *must* be absolute (.i.e. starts with a leading slash `/` character). By default this instruction outputs the path of the selected instance, or the empty string if no instance with the specified path exists. However this instruction is rarely used alone, but rather composed with other instructions (see below). | `${/Apache VM/Apache}` `${/Tomcat VM/Tomcat/myapp.war}`
-`${/instance/path#var}` | **Exported variable reference**: Selects the value of the variable exported by a particular instance of the application.<br/>If no variable with the specified name is exported by the instance, this instruction produces an empty string. | `${/Apache VM/Apache#port}`<br/>`${/Apache VM#ip}`
-`${$ENV_VAR}` | **Environment variable reference**: Outputs the content of a DM environment variable. If no variable with such a name is defined, this instruction produces an empty string. Note that whatever the underlying OS is, the syntax remains the same (no Windows-style `%VAR%`) | `${$HOME}`<br/>`${$JAVA_HOME}`
-More instructions coming very soon… (**TODO!**)
+*General syntax* | *Description*
+---------------|------------
+`${/instance/path}`<br/><br/>*Examples*:<ul><li>`${/Apache VM/Apache}`</li><li>`${/Tomcat VM/Tomcat/myapp.war}`</li></ul> | **Instance reference**<br/>Selects a particular instance of the application. The path *must* be absolute (.i.e. starts with a leading slash `/` character). By default this instruction outputs the path of the selected instance, or the empty string if no instance with the specified path exists. However this instruction is rarely used alone, but rather composed with other instructions (see below).<br/><br/>*Instance path escaping*:<br/>It may happen that an instance path contains instruction characters such as `/`, `#` or `$`. In such cases, those characters must be escaped: `\/`, `\#`, `\$`.
+`${/instance/path#var}`<br/><br/>*Examples*:<ul><li>`${/Apache VM/Apache#port}`</li><li>`${/Apache VM#ip}`</li> | **Exported variable reference**<br/>Selects the value of the variable exported by a particular instance of the application.<br/>If no variable with the specified name is exported by the instance, this instruction produces an empty string.
+`${$VAR}`<br/><br/>*Examples*:<ul><li>`${$HOME}`</li><li>`${$JAVA_HOME}`</li> | **Environment variable reference**<br/>Outputs the content of a DM environment variable. If no variable with such a name is defined, this instruction produces an empty string. Note that whatever the underlying OS is, the syntax remains the same (no Windows-style `%VAR%`)
 
 
 [issue 155]: https://github.com/roboconf/roboconf-platform/issues/155 "Add Monitoring Support"
