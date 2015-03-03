@@ -210,6 +210,73 @@ template file.
 `${$VAR}`<br/><br/>*Examples*:<ul><li>`${$HOME}`</li><li>`${$JAVA_HOME}`</li> | **Environment variable reference**<br/>Outputs the content of a DM environment variable. If no variable with such a name is defined, this instruction produces an empty string. Note that whatever the underlying OS is, the syntax remains the same (no Windows-style `%VAR%`)
 
 
+## Complete example
+
+Consider the classic Roboconf tutorial application: a frontal Apache server and
+two Tomcats using a MySQL database.
+
+
+### List VMs and IPs
+
+We would like to generate a monitoring properties file that lists the VMs their
+IP address. For instance:
+
+```ini
+tomcat.vm1.ip=192.168.1.18
+tomcat.vm2.ip=192.168.1.11
+```
+
+… can be generated with the following template:
+
+```
+tomcat.vm1.ip=${/Tomcat VM 1/Tomcat#ip}
+tomcat.vm2.ip=${/Tomcat VM 2/Tomcat#ip}
+```
+
+
+### Going further
+
+With the same example, we now would like to generate something more detailed,
+using JSON syntax, with the ports of the different servers.
+
+```json
+"MySQL": {
+  "ip": "192.168.1.63",
+  "port": 3306
+},
+
+"Tomcat 1": {
+  "ip": "192.168.1.18",
+  "portAJP": 8009
+},
+
+"Tomcat 2": {
+  "ip": "192.168.1.11",
+  "portAJP": 8009
+}
+```
+
+This could be done with the following template:
+
+```
+"MySQL": {
+  "ip": "${/Mysql VM/Mysql#ip}",
+  "port":${/Mysql VM/Mysql#port}
+},
+
+"Tomcat 1": {
+  "ip": "${/Tomcat VM 1/Tomcat#ip}",
+  "portAJP": ${/Tomcat VM 1/Tomcat#portAJP}
+},
+
+"Tomcat 2": {
+  "ip": "${/Tomcat VM 2/Tomcat#ip}",
+  "portAJP": ${/Tomcat VM 2/Tomcat#portAJP}
+}
+```
+
+
+
 [issue 232]: https://github.com/roboconf/roboconf-platform/issues/232 "Specification for the monitoring support & template"
 [bourretp]: https://github.com/bourretp "Pierre Bourret"
 [vincent-zurczak]: https://github.com/vincent-zurczak "Vincent Zurczak"
