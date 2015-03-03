@@ -1,5 +1,19 @@
 # Monitoring Template Language
 
+**Roboconf Specification Request**: [232][issue 232]
+
+**Status**: *Working Draft* (2015-03-03)
+
+**Editors**:
+  - [Pierre Bourret](@bourretp), Université Joseph Fourier
+  - [Vincent Zurczak](@vincent-zurczak) , Linagora
+
+[**Revisions**][history]
+
+
+--------------------------------------------------------------------------------
+
+
 ```
 WARNING:
 This is specification is a DRAFT: a work in progress that is intended to be
@@ -7,9 +21,12 @@ published, which may or may not be ready for adoption. It should not
 necessarily be considered factual or authoritative.
 ```
 
+
+## Introduction
+
 This page proposes a new language called *Roboconf Monitoring Template Language*
 (RMTL). This language is needed to provide the Roboconf monitoring support
-feature ([issue 155][issue 155]).
+feature, as requested by [issue 155][issue 155].
 
 
 ## Context
@@ -198,6 +215,8 @@ template file.
 `${$VAR}`<br/><br/>*Examples*:<ul><li>`${$HOME}`</li><li>`${$JAVA_HOME}`</li> | **Environment variable reference**<br/>Outputs the content of a DM environment variable. If no variable with such a name is defined, this instruction produces an empty string. Note that whatever the underlying OS is, the syntax remains the same (no Windows-style `%VAR%`)
 
 
+[issue 232]: https://github.com/roboconf/roboconf-platform/issues/232 "Specification for the monitoring support & template"
+[history]: https://github.com/roboconf/roboconf-platform/wiki/MonitoringTemplateLanguage/_history "Specification history"
 [issue 155]: https://github.com/roboconf/roboconf-platform/issues/155 "Add Monitoring Support"
 [overview]: figures/MonitoringOverview.jpg?raw=true "Roboconf monitoring overview"
 [appMonitoring]: figures/ApplicationMonitoring.jpg?raw=true "Embedded vs. Runtime application monitoring"
