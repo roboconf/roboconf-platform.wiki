@@ -54,7 +54,10 @@ to format data.
 
 Formatted data are periodically written to files by the Roboconf Deployment
 Manager (DM). The operators/monitoring tools are then able to read those files,
-using their native input format, and to act accordingly.
+and/translate then into their native input format, and to act accordingly.
+So output files might be written into the monitoring native syntax, but most of
+the time, as more tool-specific information is needed, there are written as a
+pivot easy-to-parse intermediate file.
 
 <center>
 ![Roboconf monitoring overview][overview]<br/>
