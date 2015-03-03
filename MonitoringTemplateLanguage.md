@@ -67,33 +67,25 @@ pivot easy-to-parse intermediate file.
 
 ## Application monitoring
 
-The monitoring of Roboconf applications can be configured in two ways:
-
-  - The application package can embed one or several monitoring templates,
-located in the `/monitoring-template` archive directory.
-  - The application can be, at runtime, extended with new monitoring templates.
-In this case, the Deployment Manager add those templates in the application
-configuration directory (where application resources are extracted and stored).
+The monitoring of Roboconf applications can be configured during its execution.
+It is extended, at runtime, with new monitoring templates. The Deployment
+Manager register those templates in the application configuration directory
+(where application resources are extracted and stored).
 
 <center>
-![Embedded *vs.* Runtime application monitoring][appMonitoring]<br/>
-**Embedded *vs.* Runtime application monitoring**
+![Runtime application monitoring][appMonitoring]<br/>
+**Runtime application monitoring**
 </center>
-
-Those two ways to monitor an application are not mutually exclusive, and it is
-possible to extend an existing monitoring configuration at runtime with
-additional/updated templates.
 
 
 ### Generated files
 
-When an application is configured to produce monitoring files, either statically
-or dynamically, the DM generates and updates files in the application
-configuration directory. For instance an application named `MyApp` will have its
-generated monitoring files located in the `monitoring-generated/MyApp/`
-directory. If the application configuration directory is `/tmp`, then the
-generated monitoring files of this same application will be located in
-`/tmp/monitoring-generated/MyApp/`.
+When an application is configured to produce monitoring files, the DM generates
+and updates files in the application configuration directory. For instance an
+application named `MyApp` will have its generated monitoring files located in
+the `monitoring-generated/MyApp/` directory. If the application configuration
+directory is `/tmp` (the default), then the generated monitoring files of this
+same application will be located in `/tmp/monitoring-generated/MyApp/`.
 
 Each template file generates one output monitoring file. The exact name of the
 output file depends upon the name of the template file, which **must** end with
@@ -224,4 +216,4 @@ template file.
 [history]: https://github.com/roboconf/roboconf-platform/wiki/MonitoringTemplateLanguage/_history "Specification history"
 [issue 155]: https://github.com/roboconf/roboconf-platform/issues/155 "Add Monitoring Support"
 [overview]: figures/MonitoringOverview.jpg?raw=true "Roboconf monitoring overview"
-[appMonitoring]: figures/ApplicationMonitoring.jpg?raw=true "Embedded vs. Runtime application monitoring"
+[appMonitoring]: figures/ApplicationMonitoring.jpg?raw=true "Runtime application monitoring"
