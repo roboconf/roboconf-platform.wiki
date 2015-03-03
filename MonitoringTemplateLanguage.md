@@ -5,8 +5,8 @@
 **Status**: *Working Draft* (2015-03-03)
 
 **Editors**:
-  - [Pierre Bourret](@bourretp), Université Joseph Fourier
-  - [Vincent Zurczak](@vincent-zurczak) , Linagora
+  - [Pierre Bourret][bourretp], Université Joseph Fourier
+  - [Vincent Zurczak][vincent-zurczak] , Linagora
 
 [**Revisions**][history]
 
@@ -216,6 +216,8 @@ template file.
 
 
 [issue 232]: https://github.com/roboconf/roboconf-platform/issues/232 "Specification for the monitoring support & template"
+[bourretp]: https://github.com/bourretp "Pierre Bourret"
+[vincent-zurczak]: https://github.com/vincent-zurczak "Vincent Zurczak"
 [history]: https://github.com/roboconf/roboconf-platform/wiki/MonitoringTemplateLanguage/_history "Specification history"
 [issue 155]: https://github.com/roboconf/roboconf-platform/issues/155 "Add Monitoring Support"
 [overview]: figures/MonitoringOverview.jpg?raw=true "Roboconf monitoring overview"
