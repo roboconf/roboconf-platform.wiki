@@ -24,9 +24,9 @@ necessarily be considered factual or authoritative.
 
 ## Introduction
 
-This page proposes a new language called *Roboconf Monitoring Template Language*
-(RMTL). This language is needed to provide the Roboconf monitoring support
-feature, as requested by [issue 155][issue 155].
+This page proposes a template notation to generate Roboconf monitoring files.
+This language is needed to provide the Roboconf monitoring support feature, as
+requested by [issue 155][issue 155].
 
 
 ## Context
