@@ -130,9 +130,9 @@ For instance, the following template contains three distinct instructions:
 
 ```
 {
-  "host_name":   "${hostname}",
-  "address":     "${ip}",
-  "uptime":      "${uptime}"
+  "name":          "${name}",
+  "address":       "${ip}",
+  "port":          "${port}"
 }
 ```
 
@@ -140,9 +140,9 @@ Once processed by the template engine, the result could look like this:
 
 ```json
 {
-  "host_name":   "Apache",
-  "address":     "192.168.0.10",
-  "uptime":      "up  6:38"
+  "name":          "Apache",
+  "address":       "192.168.0.10",
+  "port":          "8080"
 }
 ```
 
