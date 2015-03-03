@@ -123,7 +123,7 @@ The interest of having reusable recipes is also about building a community where
 
 This is why the Roboconf team should share, document and organize the recipes it already has. Since we are entirely based on Git, they will be hosted on GitHub. There are two options. We can either have one Git repository per recipe. Or we can have a big one where we aggregate all the ones with the **Roboconf team** stamp.
 
-To keep the documentation simple, we need a central repository to gather all the recipes. So, we need a **roboconf-recipes** repository that will list all the recipes we have with a good (and probably generated automatically) readme file. On the other hand, we would need every recipe to be managed separately. Every "official" recipe will result in a Maven artifact. And a Maven artifact means a tag. So, it better to handle every recipe in its own repository. If we had all our recipes in a single Git repository, we would release and tag all the recipes every time we want to release one. This is very inefficient (for Maven repositories that will host similar recipes but with different versions, and also for our own management).
+To keep the documentation simple, we need a central repository to gather all the recipes. So, we need a **roboconf-recipes** repository that will list all the recipes we have with a good (and probably generated automatically) readme file. On the other hand, we would need every recipe to be managed separately. Every "official" recipe will result in a Maven artifact. And a Maven artifact means a tag. So, it is better to handle every recipe in its own repository. If we had all our recipes in a single Git repository, we would release and tag all the recipes every time we want to release one. This is very inefficient (for Maven repositories that will host similar recipes but with different versions, and also for our own management).
 
 So, the conslusion is that for Roboconf official recipes (those managed by the Roboconf team or its relative), we need one Git repository by recipe. And we also need a central repository to aggregate all the recipes repositories (Git modules). Said this way, it would be more simple to have the recipes on a SVN (but anyway...).
 
@@ -133,7 +133,7 @@ Let's take a look at our requirements table.
 | --------------------- | -------- |
 | 1 | Share it wherever you want. |
 | 2 | Share it wherever you want. |
-| 4 | Every recipe maintained by the Roboconf Git is in its own Git repository. So, forks and pull requests will work. We cannot force anything with respect to external recipes. |
+| 4 | Every recipe maintained by the Roboconf team is in its own Git repository. So, forks and pull requests will work. We cannot force anything with respect to external recipes. |
 | 5 | Use the **import** keyword. |
 | 6 | Official recipes are managed in Roboconf's Git repositories. |
 | 7 | Recipe repositories are very small and managed independently. |
@@ -171,7 +171,7 @@ Let's get back to our requirements table.
 | 1 | Share it wherever you want. |
 | 2 | Share it wherever you want. |
 | 3 | Use categories to classify recipes and lists them all on the main readme. |
-| 4 | Every recipe maintained by the Roboconf Git is in its own Git repository. So, forks and pull requests will work. We cannot force anything with respect to external recipes. |
+| 4 | Every recipe maintained by the Roboconf team is in its own Git repository. So, forks and pull requests will work. We cannot force anything with respect to external recipes. |
 | 5 | Use the **import** keyword. |
 | 6 | Official recipes are managed in Roboconf's Git repositories. |
 | 7 | Recipe repositories are very small and managed independently. |
@@ -204,7 +204,7 @@ This completes our requirements table.
 | 1 | Share it wherever you want. |
 | 2 | Share it wherever you want. |
 | 3 | Use categories to classify recipes and lists them all on the main readme. |
-| 4 | Every recipe maintained by the Roboconf Git is in its own Git repository. So, forks and pull requests will work. We cannot force anything with respect to external recipes. |
+| 4 | Every recipe maintained by the Roboconf team is in its own Git repository. So, forks and pull requests will work. We cannot force anything with respect to external recipes. |
 | 5 | Use the **import** keyword. |
 | 6 | Official recipes are managed in Roboconf's Git repositories. |
 | 7 | Recipe repositories are very small and managed independently. |
