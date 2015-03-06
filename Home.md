@@ -6,5 +6,6 @@ The following specifications are in progress.
 
 * [[Monitoring Template Language|MonitoringTemplateLanguage]]
 * [[Reusable Recipes|Reusable-Recipes]]
+* [[Docker Support|Docker-Support]]
 
 No specification has been validated so far.
