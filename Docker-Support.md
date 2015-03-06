@@ -10,8 +10,14 @@
 
 [**Revisions**](_history)
 
-
 --------------------------------------------------------------------------------
+
+```
+WARNING:
+This specification is a DRAFT: a work in progress that is intended to be
+published, which may or may not be ready for adoption. It should not
+necessarily be considered factual or authoritative.
+```
 
 # Use Cases
 
