@@ -1,20 +1,19 @@
 # Reusable Recipes
 
-**Roboconf Specification Request**: [237][issue 237]
+**Roboconf Specification Request**: [237](../issues/237)
 
 **Status**: *Working Draft* (2015-03-03)
 
 **Editors**:
-  - [Vincent Zurczak][vincent-zurczak], Linagora
+  - [Vincent Zurczak](http://github.com/vincent-zurczak), Linagora
 
-[**Revisions**][history]
-
+[**Revisions**](_history)
 
 --------------------------------------------------------------------------------
 
 ```
 WARNING:
-This is specification is a DRAFT: a work in progress that is intended to be
+This specification is a DRAFT: a work in progress that is intended to be
 published, which may or may not be ready for adoption. It should not
 necessarily be considered factual or authoritative.
 ```
