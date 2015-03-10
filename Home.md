@@ -4,7 +4,7 @@ This wiki is used by the development team to write and validate specifications f
 
 The following specifications are in progress.
 
-* [[Monitoring Template Language|MonitoringTemplateLanguage]]
+* [[Monitoring Template Language|Monitoring-Template-Language]]
 * [[Reusable Recipes|Reusable-Recipes]]
 * [[Docker Support|Docker-Support]]
 
