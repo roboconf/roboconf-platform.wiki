@@ -116,161 +116,85 @@ and contains special instructions, recognized by the template engine. These
 instructions will be substituted by some Roboconf application monitoring data
 (e.g. IP address, hostname …).
 
-### Instructions
+The Roboconf Monitoring Template Language relies on two things:
+  - a hairy *à la mode* template engine, [*{{ mustache }}*][mustache], which is
+used to define the layout of the generated monitoring files.
+  - a monitoring data structure that can represent all the various Roboconf
+model entities (`Application`, `Component`, `Instance`…). Those structured data
+feed the template with Roboconf objects (instance name, path & status, exported
+configuration properties…), so they can be written down in the generated
+monitoring output file.
 
-All the template instructions start with a dollar sign `$`, immediately
-followed by an opening curly brace `{`. Then the content of the instruction
-follows, terminated by a closing curly brace `}`. This syntax is directly
-inspired from the *Apache Ant* variable substitution syntax.
 
-For instance, the following template contains three distinct instructions:
+### The {{ mustache }} template engine.
+
+The Roboconf monitoring engine reads templates written using the
+[mustache][mustache] syntax. It allows to generate files in various output
+formats, e.g. JSON, properties…
+
+Here is a quick example of a template that, for each root instance of the
+application, outputs its path, status and IP address:
 
 ```
 {
-  "name":          "${name}",
-  "address":       "${ip}",
-  "port":          "${port}"
+  "rootInstances": [
+    {{#rootInstance}}
+    {
+      "path":   "{{path}},
+      "status": "{{status}}",
+      "ip":     "{{ip}}"
+    },
+    {{/rootInstance}}
+  ]
 }
 ```
 
-Once processed by the template engine, the result could look like this:
+For instance, when applied to the Roboconf "Getting Started Tutorial"
+application, this template could produce the following output:
 
 ```json
 {
-  "name":          "Apache",
-  "address":       "192.168.0.10",
-  "port":          "8080"
+  "rootInstances": [
+    {
+      "path":   "/Apache VM",
+      "status": "DEPLOYED_STARTED",
+      "ip":     "192.168.0.12"
+    },
+    {
+      "path":   "/Tomcat VM 1",
+      "status": "DEPLOYED_STARTED",
+      "ip":     "192.168.0.29"
+    },
+    {
+      "path":   "/Tomcat VM 2",
+      "status": "DEPLOYED_STARTED",
+      "ip":     "192.168.0.30"
+    },
+    {
+      "path":   "/MySQL VM",
+      "status": "DEPLOYED_STARTED",
+      "ip":     "192.168.0.57"
+    },
+  ]
 }
 ```
 
-An instruction is thus structured as shown below:
+This section does not intend to provide a complete description of the mustache
+template engine syntax, but rather to show how it can actually be used to
+generate monitoring files for Roboconf applications. The
+[mustache manual][mustache manual] details more precisely all the syntactic
+constructions you can use in your templates. You may also have a look at the
+documentation of the Java implementation of the mustache engine,
+[Mustache.java][Mustache.java], which is internally used by the Roboconf
+monitoring support engine.
 
-```
-  ${instruction}
-```
-
-It is composed of:
-
-  - an **instruction start**: `${`, a dollar sign `$`, immediately
-followed by an opening curly brace `{`.
-  - an **instruction content**: an arbitrary string contained between the
-previous element and the next one (in the above example: `instruction` is the
-content)
-  - an **instruction stop**: `}`, the closing curly brace character.
-
-Everything that is *outside* of an instruction will be kept untouched, and
-written as is to the output file. On the contrary, the content of an instruction
-will be interpreted by the Roboconf template engine. The result is then
-substituted to the entire instruction, as shown in the above example.
+The following section details the underlying monitoring model: which mustache
+tags are defined, and how you can refer to them.
 
 
-### Escaping
+### Roboconf Monitoring Data Model
 
-The instruction syntax defined in the previous section may interfere in the
-target configuration syntax, which may also use dollar signs and curly braces.
-It is thus possible to escape certain sequences, using the **escape character**
-`\` (anti-slash), so they are not interpreted as instructions:
-
-  - an instruction start `${` can be escaped if it must not be interpreted. For
-instance, if you want `${[(_~ ASCII ART ~_)]}$`, you must write
-`\${[(_~ ASCII ART ~_)]}$`.
-Isolated `$` and `{` characters do not need to be escaped, as long as they are
-not nearby, in this particular order. For instance `$ 23.99` and `;-{` do *not*
-need to be escaped.
-  - The `\` escape character itself only needs to be escaped if it appears just
-before an instruction start `${` that must not be escaped. For instance:
-`C:\Document and Settings\${user}` becomes `C:\Document and Settings\\${user}`.
-  - Other situations are non-ambiguous, and thus do not need special treatment.
-For instance the following lines does *not* escape anything; they are not
-considered as plain text without instructions.
-
-```
-int main() { }
-C:\Currency\$\US\
-logger.info("Hello {}!\nYou have {} new mails", $name, $mail.length);
-```
-
-Note that those escape rules only apply *outside* instructions. Indeed, the
-syntax of instructions may require escaping too. The instruction reference
-details, for each instruction, on which case they need to be escaped, and how.
-
-
-## Template language instruction reference
-
-This section details the different instructions that can be used inside a
-template file.
-
-*General syntax* | *Description*
----------------|------------
-`${/instance/path}`<br/><br/>*Examples*:<ul><li>`${/Apache VM/Apache}`</li><li>`${/Tomcat VM/Tomcat/myapp.war}`</li></ul> | **Instance reference**<br/>Selects a particular instance of the application. The path *must* be absolute (.i.e. starts with a leading slash `/` character). By default this instruction outputs the path of the selected instance, or the empty string if no instance with the specified path exists. However this instruction is rarely used alone, but rather composed with other instructions (see below).<br/><br/>*Instance path escaping*:<br/>It may happen that an instance path contains instruction characters such as `/`, `#` or `$`. In such cases, those characters must be escaped: `\/`, `\#`, `\$`.
-`${/instance/path#var}`<br/><br/>*Examples*:<ul><li>`${/Apache VM/Apache#port}`</li><li>`${/Apache VM#ip}`</li> | **Exported variable reference**<br/>Selects the value of the variable exported by a particular instance of the application.<br/>If no variable with the specified name is exported by the instance, this instruction produces an empty string.
-`${$VAR}`<br/><br/>*Examples*:<ul><li>`${$HOME}`</li><li>`${$JAVA_HOME}`</li> | **Environment variable reference**<br/>Outputs the content of a DM environment variable. If no variable with such a name is defined, this instruction produces an empty string. Note that whatever the underlying OS is, the syntax remains the same (no Windows-style `%VAR%`)
-
-
-## Complete example
-
-Consider the classic Roboconf tutorial application: a frontal Apache server and
-two Tomcats using a MySQL database.
-
-
-### List VMs and IPs
-
-We would like to generate a monitoring properties file that lists the VMs their
-IP address. For instance:
-
-```ini
-tomcat.vm1.ip=192.168.1.18
-tomcat.vm2.ip=192.168.1.11
-```
-
-… can be generated with the following template:
-
-```
-tomcat.vm1.ip=${/Tomcat VM 1/Tomcat#ip}
-tomcat.vm2.ip=${/Tomcat VM 2/Tomcat#ip}
-```
-
-
-### Going further
-
-With the same example, we now would like to generate something more detailed,
-using JSON syntax, with the ports of the different servers.
-
-```json
-"MySQL": {
-  "ip": "192.168.1.63",
-  "port": 3306
-},
-
-"Tomcat 1": {
-  "ip": "192.168.1.18",
-  "portAJP": 8009
-},
-
-"Tomcat 2": {
-  "ip": "192.168.1.11",
-  "portAJP": 8009
-}
-```
-
-This could be done with the following template:
-
-```
-"MySQL": {
-  "ip": "${/Mysql VM/Mysql#ip}",
-  "port":${/Mysql VM/Mysql#port}
-},
-
-"Tomcat 1": {
-  "ip": "${/Tomcat VM 1/Tomcat#ip}",
-  "portAJP": ${/Tomcat VM 1/Tomcat#portAJP}
-},
-
-"Tomcat 2": {
-  "ip": "${/Tomcat VM 2/Tomcat#ip}",
-  "portAJP": ${/Tomcat VM 2/Tomcat#portAJP}
-}
-```
+*Coming soon…*
 
 
 
@@ -281,3 +205,6 @@ This could be done with the following template:
 [issue 155]: https://github.com/roboconf/roboconf-platform/issues/155 "Add Monitoring Support"
 [overview]: figures/MonitoringOverview.jpg?raw=true "Roboconf monitoring overview"
 [appMonitoring]: figures/ApplicationMonitoring.jpg?raw=true "Runtime application monitoring"
+[mustache]: https://mustache.github.io/ "{{ mustache }}"
+[mustache manual]: https://mustache.github.io/mustache.5.html "Mustache Manual"
+[Mustache.java]: https://github.com/spullara/mustache.java "Implementation of mustache.js for Java"
