@@ -277,7 +277,7 @@ This could be done with the following template:
 [issue 232]: https://github.com/roboconf/roboconf-platform/issues/232 "Specification for the monitoring support & template"
 [bourretp]: https://github.com/bourretp "Pierre Bourret"
 [vincent-zurczak]: https://github.com/vincent-zurczak "Vincent Zurczak"
-[history]: https://github.com/roboconf/roboconf-platform/wiki/MonitoringTemplateLanguage/_history "Specification history"
+[history]: https://github.com/roboconf/roboconf-platform/wiki/Monitoring-Template-Language/_history "Specification history"
 [issue 155]: https://github.com/roboconf/roboconf-platform/issues/155 "Add Monitoring Support"
 [overview]: figures/MonitoringOverview.jpg?raw=true "Roboconf monitoring overview"
 [appMonitoring]: figures/ApplicationMonitoring.jpg?raw=true "Runtime application monitoring"
