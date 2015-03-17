@@ -216,5 +216,5 @@ This completes our requirements table.
 Why would people contribute recipes to our central repository?  
 That's a very good question. Why would they give up their group ID to **net.roboconf.recipes**? One solution could be to define a **roboconf-contributors** group in the organization. This group would have access to the recipe repositories in read and write modes. They would be elected to this group after several contributions (just like Apache or Eclipse do in their projects). That would make contributing more appealing (and motivating).
 
-We could also consider the use of an very open license for recipes, like MIT.  
+We could also consider the use of a very open license for recipes, like MIT.  
 This would make people less reluctant to contribute.
