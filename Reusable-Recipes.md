@@ -124,7 +124,7 @@ This is why the Roboconf team should share, document and organize the recipes it
 
 To keep the documentation simple, we need a central repository to gather all the recipes. So, we need a **roboconf-recipes** repository that will list all the recipes we have with a good (and probably generated automatically) readme file. On the other hand, we would need every recipe to be managed separately. Every "official" recipe will result in a Maven artifact. And a Maven artifact means a tag. So, it is better to handle every recipe in its own repository. If we had all our recipes in a single Git repository, we would release and tag all the recipes every time we want to release one. This is very inefficient (for Maven repositories that will host similar recipes but with different versions, and also for our own management).
 
-So, the conslusion is that for Roboconf official recipes (those managed by the Roboconf team or its relative), we need one Git repository by recipe. And we also need a central repository to aggregate all the recipes repositories (Git modules). Said this way, it would be more simple to have the recipes on a SVN (but anyway...).
+So, the conclusion is that for Roboconf official recipes (those managed by the Roboconf team or its relative), we need one Git repository by recipe. And we also need a central repository to aggregate all the recipes repositories (Git modules). Said this way, it would be more simple to have the recipes on a SVN (but anyway...).
 
 Let's take a look at our requirements table.
 
