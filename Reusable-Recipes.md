@@ -2,7 +2,7 @@
 
 **Roboconf Specification Request**: [237](../issues/237)
 
-**Status**: *Working Draft* (2015-03-03)
+**Status**: *Closed* (2015-03-25)
 
 **Editors**:
   - [Vincent Zurczak](http://github.com/vincent-zurczak), Linagora
@@ -218,3 +218,9 @@ That's a very good question. Why would they give up their group ID to **net.robo
 
 We could also consider the use of a very open license for recipes, like MIT.  
 This would make people less reluctant to contribute.
+
+
+> Edition from March 25th, 2015
+
+During the implementation, a little change was brought.  
+Rather than having a central Git repository to aggregate recipes repositories, it was decided it would be more simple to have a list on the web site. We also dropped automatic listing of recipes. Again, it is more simple to contribute such an update on the web site.
