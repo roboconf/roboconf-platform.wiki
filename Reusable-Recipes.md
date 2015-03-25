@@ -220,7 +220,7 @@ We could also consider the use of a very open license for recipes, like MIT.
 This would make people less reluctant to contribute.
 
 
-> Edition from March 25th, 2015
+# Edition from March 25th, 2015
 
 During the implementation, a little change was brought.  
 Rather than having a central Git repository to aggregate recipes repositories, it was decided it would be more simple to have a list on the web site. We also dropped automatic listing of recipes. Again, it is more simple to contribute such an update on the web site.
