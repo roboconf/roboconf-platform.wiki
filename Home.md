@@ -6,6 +6,7 @@ The following specifications are in progress.
 
 * [[Monitoring Template Language|Monitoring-Template-Language]]
 * [[Docker Support|Docker-Support]]
+* [[Reusable Recipes : LAMP example|Reusable Recipes-:-LAMP example]]
 
 And the following ones have been validated so far.
 
