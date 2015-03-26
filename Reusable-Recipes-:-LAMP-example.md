@@ -66,8 +66,13 @@ We now want to build a custom application that reuse the previous recipes.
 Here is a graph.
 
 ```
+import /something.mysql/main.graph;
+import /something.apache/main.graph;
+import /something.tomcat/main.graph;
+
 My-web-app {
 	installer: bash;
+	imports: MySQL.*;
 }
 
 Tomcat {
@@ -93,9 +98,9 @@ We assume the following recipes have been shared.
 
 ```
 Apache-mjk-latest {
-	installer: puppet;
-	imports: loadbalance_able_ajp.*;
-	exports: ip;
+    installer: puppet;
+    imports: loadbalance_able_ajp.*;
+    exports: ip;
 }
 
 facet loadbalance_able_ajp {
@@ -106,7 +111,7 @@ facet loadbalance_able_ajp {
 **Tomcat**
 
 ```
-import something.apache-mjk-latest/main.graph;
+import /something.apache-mjk-latest/main.graph;
 
 Tomcat-latest {
 	installer: puppet;
@@ -130,8 +135,12 @@ We now want to build a custom application that reuse the previous recipes.
 Here is a graph.
 
 ```
+import /something.mysql/main.graph;
+import /something.tomcat/main.graph;
+
 My-web-app {
 	installer: bash;
+	imports: MySQL.*;
 }
 
 Tomcat {
@@ -208,9 +217,14 @@ We now want to build a custom application that reuse the previous recipes.
 Here is a graph.
 
 ```
+import /something.mysql/main.graph;
+import /something.apache/main.graph;
+import /something.tomcat/main.graph;
+
 My-web-app {
 	installer: bash;
 	facets: Tomcat-web-app;
+	imports: MySQL.*;
 }
 
 Tomcat {
