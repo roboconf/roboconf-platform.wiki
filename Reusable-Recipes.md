@@ -11,13 +11,6 @@
 
 --------------------------------------------------------------------------------
 
-```
-WARNING:
-This specification is a DRAFT: a work in progress that is intended to be
-published, which may or may not be ready for adoption. It should not
-necessarily be considered factual or authoritative.
-```
-
 # Introduction
 
 Roboconf has few users, and most of them have written their own recipes, in Puppet, Bash, etc. Sometimes, they even wrote recipes for a same application, and they did not know it.
