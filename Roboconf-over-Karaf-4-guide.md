@@ -73,8 +73,55 @@ mvn install:install-file \
   -Dpackaging=<packaging>
 ```
 
-TODO: This step is very boring and time consuming. A script should automate the
-download & install for all the missing dependencies.
+Or you can add this profile in your **~/.m2/settings.xml** file.
+
+```xml
+<profile>
+<id>karaf</id>
+<repositories>
+       	<repository>
+       		<id>Apache Snpashots</id>
+       		<url>https://repository.apache.org/content/groups/snapshots</url>
+       		<snapshots>
+       			<enabled>true</enabled>
+       			<updatePolicy>daily</updatePolicy>
+       		</snapshots>
+       	</repository>
+       	
+       	<repository>
+       		<id>labs.consol</id>
+       		<url>http://labs.consol.de/maven/snapshots-repository</url>
+       		<snapshots>
+       			<enabled>true</enabled>
+       			<updatePolicy>daily</updatePolicy>
+       		</snapshots>
+       	</repository>
+       	
+       	<repository>
+       		<id>OPS4J</id>
+       		<url>https://oss.sonatype.org/content/repositories/ops4j-snapshots</url>
+       		<snapshots>
+       			<enabled>true</enabled>
+       			<updatePolicy>daily</updatePolicy>
+       		</snapshots>
+       	</repository>
+       	
+      	<repository>
+		<id>com.springsource.repository.bundles.release</id>
+		<name>SpringSource Enterprise Bundle Repository - SpringSource Bundle Releases</name>
+		<url>http://repository.springsource.com/maven/bundles/release</url>
+	</repository>
+		
+	<repository>
+		<id>com.springsource.repository.bundles.external</id>
+		<name>SpringSource Enterprise Bundle Repository - External Bundle Releases</name>
+		<url>http://repository.springsource.com/maven/bundles/external</url>
+	</repository>
+</repositories>
+</profile>
+```
+
+Then, add it to your default profiles or use the **-P karaf** option when you compile Karaf.
 
 ### At last… Build indeed!
 
@@ -82,6 +129,11 @@ download & install for all the missing dependencies.
 mvn -Pfastinstall
 ```
 
+... or...
+
+```
+mvn -P fastinstall, karaf
+```
 
 ## Building Roboconf on Karaf 4.x
 
