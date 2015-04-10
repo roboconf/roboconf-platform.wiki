@@ -134,6 +134,7 @@ mvn -Pfastinstall
 ```
 mvn -P fastinstall, karaf
 ```
+The ZIP and TAR distributions are located under the **assemblies** directory.
 
 ## Building Roboconf on Karaf 4.x
 
@@ -155,7 +156,6 @@ and finally…
 ```
 mvn clean install
 ```
-The ZIP and TAR distributions are located under the **assemblies** directory.
 
 ## Running Roboconf on Karaf 4.x
 
