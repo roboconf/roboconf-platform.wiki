@@ -11,3 +11,8 @@ The following specifications are in progress.
 And the following ones have been validated so far.
 
 * [[Reusable Recipes|Reusable-Recipes]]
+
+We also created some kind of map to summer up project dependencies and their **licences**.  
+This list may not be up to date.
+
+* [[Project Dependencies|Project-Dependencies]]
