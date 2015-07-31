@@ -16,6 +16,7 @@ Only runtime dependencies are considered.
 * [Jung](http://jung.sourceforge.net): BSD
 * [JDeb](https://github.com/tcurdt/jdeb): Apache v2
 * [Cloudbees packaging for WebSphere API](http://vijava.sourceforge.net): BSD
+* [Google Gson](https://github.com/google/gson): Apache v2
 
 ## Eclipse plug-ins
 
