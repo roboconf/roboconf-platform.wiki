@@ -2,7 +2,7 @@
 
 **Roboconf Specification Request**: [232][issue 232]
 
-**Status**: *Working Draft* (2015-03-16)
+**Status**: *Archived* (2015-07-31)
 
 **Editors**:
   - [Pierre Bourret][bourretp], Université Joseph Fourier
