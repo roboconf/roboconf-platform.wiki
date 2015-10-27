@@ -1,6 +1,8 @@
 # Roboconf Wiki
 
-This wiki is used by the development team to write and validate specifications for new Roboconf features. Every specification is associated with an issue to discuss it. Everyone interested is welcome to contribute or react in the discussions.
+The wiki is used by the development team to store [[the minutes|Minutes]] of our weekly meetings.
+
+It is also used to write and validate specifications for new Roboconf features. Every specification is associated with an issue to discuss it. Everyone interested is welcome to contribute or react in the discussions.
 
 The following specifications are in progress.
 
