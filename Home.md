@@ -6,7 +6,6 @@ It is also used to write and validate specifications for new Roboconf features. 
 
 The following specifications are in progress.
 
-* [[Docker Support|Docker-Support]]
 * [[Reusable Recipes : LAMP example|Reusable Recipes-:-LAMP example]]
 
 The following ones have been validated so far.
