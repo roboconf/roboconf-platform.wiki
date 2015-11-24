@@ -1,4 +1,5 @@
 Here are the minutes of the *weekly* meeting of the Roboconf team.
 
+* [[Tuesday, November 24<sup>th</sup>, 2015|Minutes 2015 11 24]]
 * [[Tuesday, November 17<sup>th</sup>, 2015|Minutes 2015 11 17]]
 * [[Tuesday, October 27<sup>th</sup>, 2015|Minutes-2015-10-27]]
