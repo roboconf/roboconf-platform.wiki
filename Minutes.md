@@ -1,6 +1,7 @@
 Here are the minutes of the *weekly* meeting of the Roboconf team.
 
-* [[Tuesday, January 4<sup>th</sup>, 2016|Minutes 2016 01 16]]
+* [[Tuesday, January 12<sup>th</sup>, 2016|Minutes 2016 01 12]]
+* [[Tuesday, January 5<sup>th</sup>, 2016|Minutes 2016 01 05]]
 * Tuesday, December 29<sup>th</sup>, 2015: hollidays
 * Tuesday, December 22<sup>nd</sup>, 2015: no meeting
 * [[Tuesday, December 15<sup>th</sup>, 2015|Minutes 2015 12 15]]
