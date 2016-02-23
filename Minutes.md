@@ -2,6 +2,7 @@ Here are the minutes of the *weekly* meeting of the Roboconf team.
 
 ## 2016
 
+* [[Tuesday, February 23<sup>rd</sup>, 2016|Minutes 2016 02 23]]
 * [[Tuesday, February 16<sup>th</sup>, 2016|Minutes 2016 02 16]]
 * Tuesday, February 9<sup>th</sup>, 2016: no meeting
 * [[Tuesday, February 2<sup>nd</sup>, 2016|Minutes 2016 02 02]]
