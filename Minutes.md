@@ -2,6 +2,8 @@ Here are the minutes of the *weekly* meeting of the Roboconf team.
 
 ## 2016
 
+* [[Tuesday, July 5<sup>th</sup>, 2016|Minutes 2016 07 05]]
+* June's meetings: no minutes were saved  :crossed_flags:
 * [[Tuesday, May 24<sup>th</sup>, 2016|Minutes 2016 05 24]]
 * [[Tuesday, May 17<sup>th</sup>, 2016|Minutes 2016 05 17]]
 * Tuesday, May 10<sup>th</sup>, 2016: no meeting
